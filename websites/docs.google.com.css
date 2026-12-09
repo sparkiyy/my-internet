@@ -70,18 +70,6 @@ This should not be included as a toggle!*/
 }
 
 @media (prefers-color-scheme: dark) {
-  :root,
-  body.docs-grille-gm3 {
-    --gm3-sys-color-surface: rgba(30, 30, 34, 0.75) !important;
-    --gm3-sys-color-surface-container: rgba(35, 35, 40, 0.75) !important;
-    --gm3-sys-color-surface-container-low: rgba(30, 30, 34, 0.65) !important;
-    --gm3-sys-color-surface-container-high: rgba(45, 45, 50, 0.85) !important;
-    --gm3-sys-color-surface-container-highest: rgba(55, 55, 62, 0.9) !important;
-    --gm3-sys-color-on-surface: #e8eaed !important;
-    --gm3-sys-color-on-surface-variant: #bdc1c6 !important;
-    --gm3-sys-color-outline-variant: rgba(255, 255, 255, 0.12) !important;
-  }
-
   html,
   body,
   .kix-appview-editor,
@@ -190,8 +178,23 @@ This should not be included as a toggle!*/
   #kix-vertical-ruler,
   .sketchy-horizontal-ruler-container,
   .sketchy-vertical-ruler-container {
-    filter: invert(0.92) hue-rotate(180deg) !important;
-    opacity: 0.85 !important;
+    filter: invert(0.9) hue-rotate(180deg) contrast(1.15) !important;
+    opacity: 0.95 !important;
+  }
+
+  #kix-horizontal-ruler-container,
+  #kix-vertical-ruler-container {
+    border: none !important;
+  }
+
+  .companion-app-switcher-container,
+  .docs-companion-app-switcher-container {
+    color: #e8eaed !important;
+  }
+
+  .companion-app-switcher-container svg,
+  .docs-companion-app-switcher-container svg {
+    fill: currentColor !important;
   }
 
   /* @Dropdown menus & popups */
