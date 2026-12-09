@@ -1,9 +1,3 @@
-/* docs-darkreader */
-:root {
-  --darkreader-background-ffffff: transparent !important;
-  --darkreader-background-f9fbfd: transparent !important;
-}
-
 /* docs-transparency */
 html,
 body,
@@ -23,6 +17,10 @@ body.docs-grille-gm3,
 .docs-revisions-sidebar-date-group,
 .docs-revisions-tile,
 .left-sidebar-container,
+.companion-app-switcher-container,
+.docs-companion-app-switcher-container,
+.companion-collapser-button-container,
+#docs-toolbar,
 #workspace-container,
 #speakernotes-dragger:hover {
   background-color: transparent !important;
@@ -35,6 +33,15 @@ body.docs-grille-gm3,
     border 0.5s ease-in-out,
     box-shadow 0.5s ease-in-out !important;
   --gm3-sys-color-surface-bright: transparent !important;
+}
+
+/* docs-darkreader */
+:root {
+  --darkreader-background-ffffff: transparent !important;
+  --darkreader-background-f9fbfd: transparent !important;
+  --darkreader-background-f0f4f9: transparent !important;
+  --darkreader-background-edf2fa: transparent !important;
+  --darkreader-background-f8f9fa: transparent !important;
 }
 
 /* @the following are used for google slides;
@@ -63,6 +70,26 @@ This should not be included as a toggle!*/
 }
 
 @media (prefers-color-scheme: dark) {
+  :root,
+  body.docs-grille-gm3 {
+    --gm3-sys-color-surface: rgba(30, 30, 34, 0.75) !important;
+    --gm3-sys-color-surface-container: rgba(35, 35, 40, 0.75) !important;
+    --gm3-sys-color-surface-container-low: rgba(30, 30, 34, 0.65) !important;
+    --gm3-sys-color-surface-container-high: rgba(45, 45, 50, 0.85) !important;
+    --gm3-sys-color-surface-container-highest: rgba(55, 55, 62, 0.9) !important;
+    --gm3-sys-color-on-surface: #e8eaed !important;
+    --gm3-sys-color-on-surface-variant: #bdc1c6 !important;
+    --gm3-sys-color-outline-variant: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  html,
+  body,
+  .kix-appview-editor,
+  #docs-editor {
+    scrollbar-color: rgba(255, 255, 255, 0.25) transparent !important;
+    scrollbar-width: thin !important;
+  }
+
   .docs-title-input,
   .docs-revisions-tile-collaborator-name,
   .docs-revisions-collapsible-pane-detailed-tiles-container,
@@ -72,9 +99,18 @@ This should not be included as a toggle!*/
   .docs-revisions-sidebar-title-text,
   .docs-revisions-sidebar-date-group,
   .navigation-widget-header,
+  .navigation-widget-row,
+  .chapter-item,
+  .outlines-widget-chaptered *,
   .docs-revisions-sidebar-actions *,
   .docs-material-gm-select-caption {
     color: white !important;
+  }
+
+  .docs-title-input:hover,
+  .docs-title-input:focus {
+    background-color: transparent !important;
+    border-color: rgba(255, 255, 255, 0.3) !important;
   }
 
   .docs-gm .docs-menubar .goog-control,
@@ -84,12 +120,116 @@ This should not be included as a toggle!*/
   .docs-revisions-icon-img,
   .navigation-widget-hat-close-button,
   .docs-revisions-chromecover-titlebar-button-back-container,
+  .companion-collapser-button-container .docs-icon-img,
   .javascriptMaterialdesignGm3WizIconButtonFilled-icon-button__icon-slot {
     filter: invert(1) !important;
   }
 
   .navigation-widget-empty-content {
     color: #bbb !important;
+  }
+
+  /* @Toolbar dark glass integration */
+  #docs-toolbar-wrapper,
+  #docs-main-toolbar,
+  .docs-gm .docs-main-toolbar,
+  .docs-toolbar-more-toolbar {
+    background-color: rgba(30, 30, 34, 0.65) !important;
+    backdrop-filter: blur(12px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+  }
+
+  .docs-gm .goog-toolbar-button,
+  .docs-gm .goog-toolbar-menu-button,
+  .docs-gm .goog-toolbar-combo-button,
+  .docs-gm .goog-toolbar-select,
+  .docs-toolbar-zoom-combobox,
+  .docs-toolbar-zoom-combobox-input,
+  .docs-font-size-input,
+  #docs-toolbar-font-size-input,
+  .goog-toolbar-combo-button-input,
+  #docs-toolbar-mode-switcher,
+  .docs-toolbar-mode-switcher-caption {
+    color: #e8eaed !important;
+    background-color: transparent !important;
+  }
+
+  #docs-omnibox-toolbar,
+  .docs-omnibox-input {
+    background-color: rgba(255, 255, 255, 0.08) !important;
+    border: 1px solid rgba(255, 255, 255, 0.1) !important;
+    color: #e8eaed !important;
+  }
+
+  .docs-omnibox-input::placeholder {
+    color: rgba(232, 234, 237, 0.6) !important;
+  }
+
+  .docs-gm #docs-toolbar-wrapper .docs-icon-img,
+  .docs-gm #docs-toolbar-wrapper .docs-icon-svg,
+  .docs-gm #docs-toolbar-wrapper svg {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+
+  .docs-gm .goog-toolbar-separator,
+  .docs-gm-toolbar-separator {
+    border-color: rgba(255, 255, 255, 0.15) !important;
+  }
+
+  .docs-gm .goog-toolbar-button-hover,
+  .docs-gm .goog-toolbar-menu-button-hover,
+  .docs-gm .goog-toolbar-button-checked,
+  .docs-gm .goog-toolbar-menu-button-open,
+  #docs-toolbar-mode-switcher:hover {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  /* @Rulers dark mode integration */
+  #kix-horizontal-ruler,
+  #kix-vertical-ruler,
+  .sketchy-horizontal-ruler-container,
+  .sketchy-vertical-ruler-container {
+    filter: invert(0.92) hue-rotate(180deg) !important;
+    opacity: 0.85 !important;
+  }
+
+  /* @Dropdown menus & popups */
+  .docs-gm .goog-menu,
+  .goog-menu {
+    background-color: rgba(28, 28, 32, 0.9) !important;
+    backdrop-filter: blur(16px) !important;
+    border: 1px solid rgba(255, 255, 255, 0.12) !important;
+    border-radius: 10px !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+  }
+
+  .docs-gm .goog-menuitem,
+  .docs-gm .goog-menuitem-content,
+  .goog-menuitem,
+  .goog-menuitem-content {
+    color: #e8eaed !important;
+  }
+
+  .docs-gm .goog-menuitem-highlight,
+  .goog-menuitem-highlight {
+    background-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .docs-gm .goog-menuseparator,
+  .goog-menuseparator {
+    border-top-color: rgba(255, 255, 255, 0.12) !important;
+  }
+
+  .docs-gm .goog-menu .docs-icon-img {
+    filter: invert(1) hue-rotate(180deg) !important;
+  }
+
+  /* @Left outline sidebar hover backdrop */
+  .left-sidebar-container:hover {
+    background-color: rgba(25, 25, 28, 0.7) !important;
+    backdrop-filter: blur(12px) !important;
+    border-radius: 12px !important;
   }
 }
 
@@ -109,6 +249,13 @@ This should not be included as a toggle!*/
   }
   .navigation-widget-empty-content {
     color: #444 !important;
+  }
+
+  #docs-toolbar-wrapper,
+  #docs-main-toolbar,
+  .docs-gm .docs-main-toolbar {
+    background-color: rgba(255, 255, 255, 0.65) !important;
+    backdrop-filter: blur(12px) !important;
   }
 }
 
@@ -155,6 +302,17 @@ This should not be included as a toggle!*/
   background-color: rgb(255 255 255 / 20%) !important;
   backdrop-filter: blur(10px) !important;
   transition: all 0.5s !important;
+}
+
+@media (prefers-color-scheme: dark) {
+  #docs-instant-bubble {
+    background-color: rgb(28 28 32 / 65%) !important;
+    color: #e8eaed !important;
+  }
+
+  #docs-instant-bubble:hover {
+    background-color: rgb(40 40 46 / 85%) !important;
+  }
 }
 
 /* docs-filmstrip glass $ Adds glass effect & animates the sidebar in Google Slides*/
